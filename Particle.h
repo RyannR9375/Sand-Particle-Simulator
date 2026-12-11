@@ -1,11 +1,22 @@
 #pragma once
 #include <SDL3/SDL_rect.h>
+#include <SDL3/SDL_pixels.h>
 
 class Particle : public SDL_FPoint, 
 				 public SDL_FColor
 {
 public:
-	Particle() = default;
+	Particle()
+	{
+		x = 0;
+		y = 0;
+	}
+
+	Particle(SDL_FPoint point)
+	{
+		SetPosition(point.x, point.y);
+		SetColor(255,255,255,255);
+	}
 
 	Particle(SDL_FPoint point, SDL_FColor color)
 	{
@@ -30,5 +41,10 @@ public:
 		g = newG;
 		b = newB;
 		a = newA;
+	}
+
+	void Delete()
+	{
+		delete this;
 	}
 };

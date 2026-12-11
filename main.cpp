@@ -36,6 +36,9 @@ SDL_AppResult SDL_AppInit(void** appstate, int argc, char* argv[])
         return SDL_APP_FAILURE;
     }
     SDL_SetRenderLogicalPresentation(renderer, 640, 480, SDL_LOGICAL_PRESENTATION_LETTERBOX);
+    
+    //Particle Mgr
+    ParticleManager& ParticleMgr = ParticleManager::Instance(window, renderer);
     return SDL_APP_CONTINUE;  /* carry on with the program! */
 }
 
@@ -49,7 +52,6 @@ SDL_AppResult SDL_AppEvent(void* appstate, SDL_Event* event)
     return SDL_APP_CONTINUE;  /* carry on with the program! */
 }
 
-ParticleManager& ParticleMgr = ParticleManager::Instance();
 static constexpr SDL_FColor BackgroundColor{ 0, 0, 0, 255 };
 static constexpr SDL_FColor ParticleColor{ 0,255,255,255 };
 static constexpr SDL_FPoint StartingPos{ 320.0f, 240.f };
@@ -63,6 +65,10 @@ SDL_AppResult SDL_AppIterate(void* appstate)
 
     /* clear the window to the draw color. */
     SDL_RenderClear(renderer);
+
+    ParticleManager& ParticleMgr = ParticleManager::Instance(window, renderer);
+    ParticleMgr.Simulate(appstate);
+
 
     ////Get the current time so we can calculate the particle's next position
     //Uint64 now = SDL_GetTicks();
@@ -99,5 +105,5 @@ SDL_AppResult SDL_AppIterate(void* appstate)
 void SDL_AppQuit(void* appstate, SDL_AppResult result)
 {
     /* SDL will clean up the window/renderer for us. */
-    delete SandParticle;
+    //delete SandParticle;
 }
